@@ -62,7 +62,7 @@ class MainWindow(QMainWindow):
         # scaled() - змінює розмір зображення
         pixmap = pixmap.scaled(200, 200)
 
-        self.weather = WeatherWidget(0, "snow", "Dnipro", self, "min-0, max-3", "red" )
+        self.weather = WeatherWidget("0", "snow", "Dnipro", self, "min-0, max-3", "red", "20:29", "assets/images/arrow.png")
         
     def mouseClick(self):
         # load_dotenv() - Функція яка читає .env та завантажує його значення 
