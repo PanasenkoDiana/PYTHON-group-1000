@@ -1,124 +1,161 @@
-from PyQt6.QtWidgets import QMainWindow , QFrame , QHBoxLayout
+from PyQt6.QtWidgets import (
+    QMainWindow,
+    QFrame,
+    QHBoxLayout,
+    QVBoxLayout,
+    QScrollArea
+)
 
-from modules.weather_widget import WeatherWidget 
-from .button import *
-from PyQt6.QtGui import QImage, QMouseEvent, QPixmap
+from PyQt6.QtGui import QMouseEvent
 from PyQt6.QtCore import Qt
-import requests
 
+from modules.current_weather_card import CurrentWeatherCard
+from modules.weather_widget import WeatherWidget
+from .button import *
 
-# Підключаємо бібліотеки для роботи с .env та файлами
-import dotenv, os
-
-# Image - клас для відкриття, обробки, змімення та створеня зображення
-from PIL import Image
-
-# ImageQt - клас-адаптер який перетворює об'єкт зображення
-# в формат пригодний для QPixmap. Саме його приймають
-# віджети Qt - наприклад QLabel
-from PIL.ImageQt import ImageQt
-
-#setFixedSize - встановлює фіксований розмір лише  ширини та  висоти
-#setGeometry - встановлює позицію х та у ширину та висоту
+from modules.app import app
 
 
 class MainWindow(QMainWindow):
     def __init__(self, width, height, x, y, background, title):
-        QMainWindow.__init__(self) 
+        super().__init__()
+
         self.width = width
         self.height = height
-        self.x = x 
+        self.x = x
         self.y = y
         self.title = title
         self.background_color = background
-        
-        self.setStyleSheet(f"""background-color: {self.background_color};""")
-        
+
+        self.setStyleSheet(
+            f"background-color: {self.background_color};"
+        )
+
         self.setWindowTitle(self.title)
         self.setGeometry(self.x, self.y, self.width, self.height)
 
         self.frame = QFrame(parent=self)
         self.setCentralWidget(self.frame)
+
         self.layout = QHBoxLayout()
+        self.layout.setSpacing(0)
+        self.layout.setContentsMargins(0, 0, 0, 0)
+
         self.frame.setLayout(self.layout)
-        self.button = Button("Click me", self.frame, 100, 50, "green","black")
-        self.layout.addWidget(self.button)
-        self.button.clicked.connect(self.mouseClick)
 
-        # Крок 1. Відкриваємо зображення
-        # Image - клас для роботи с зображденням
-        # open() - метод який відкриває зображення за вказаним шляхом
-        image = Image.open("assets/images/pudge.png") 
+        # ЛЕВАЯ ЧАСТЬ: SCROLL AREA
 
-        # Крок 2. Перетворюємо зображення для Qt
-        qtImage = ImageQt(image)
+        self.scroll_area = QScrollArea(parent=self.frame)
+        self.scroll_area.setFixedWidth(370)
+        self.scroll_area.setWidgetResizable(False)
 
-        # Крок 3. Створюємо QPixmap
-        # QPixmap - клас Qt призначений для відображення зображень
-        # QImage - клас Qt для зберігання та обробки зображень
-        pixmap = QPixmap(QImage(qtImage))
-
-        # Крок 4. Задає розмір зображення 
-        # scaled() - змінює розмір зображення
-        pixmap = pixmap.scaled(200, 200)
-
-        self.weather = WeatherWidget("0", "snow", "Dnipro", self, "min-0, max-3", "red", "20:29", "assets/images/arrow.png")
-        
-    def mouseClick(self):
-        # load_dotenv() - Функція яка читає .env та завантажує його значення 
-        # щоб програма могла їх використовувати
-        dotenv.load_dotenv()
-
-        # print("cliclre")        
-        
-        city_name = "Dnipro"
-
-        # os.getenv() - Функція з модуля os. Дозволяє отримати значення
-        # змінної середовища за її назвою.
-        api_key = os.getenv("API_KEY")
-
-        response = requests.get(
-            f"https://api.openweathermap.org/data/2.5/weather?q={city_name}&appid={api_key}"
+        self.scroll_area.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
         )
 
-        # Змінна яка буде зберігати отримані данні у вигляді json
-        # JSON (JavaScript Object Notation) - це легкий текстовий формат
-        # для обміну даними. Він базується на синтаксисі JavaScript, але є
-        # незалежним від мов програмування
-        # Які типи даних приймає json:
-        # 1. Рядок (String)
-        # 2. Число (Number)
-        # 3. Логічний тип (Boolean)
-        # 4. Масив (Array)
-        # 5. Об'єкт (Object)
-        # 6. Null - відсутність даних
-        response_data = response.json()
-        print(response_data)
+        self.scroll_area.setStyleSheet(
+            "background-color: #3b4252;"
+        )
 
-    # a0 - це параметр (аргумент) який зберігає об'єкт події
-    # В ньому зберігається інформація про клік: яка кнопка була натиснута та в якій координаті
+        self.scroll_content = QFrame(parent=self.scroll_area)
+        self.scroll_content.setFixedWidth(370)
+
+        self.scroll_content.setStyleSheet(
+            "background-color: #434c5e;"
+        )
+
+        self.scroll_layout = QVBoxLayout()
+        self.scroll_layout.setSpacing(15)
+        self.scroll_layout.setContentsMargins(10, 10, 10, 10)
+
+        self.scroll_layout.setAlignment(
+            Qt.AlignmentFlag.AlignTop
+        )
+
+        self.scroll_content.setLayout(self.scroll_layout)
+
+        self.scroll_area.setWidget(self.scroll_content)
+
+        self.layout.addWidget(self.scroll_area)
+
+        # СОЗДАНИЕ СТАТИЧЕСКИХ КАРТОЧЕК
+
+        for i in range(50):
+            self.weather = WeatherWidget("0°", "snow", "Dnipro", self, "min-0°, max-3°", "red", "20:29", "assets/images/arrow.png")
+
+            self.scroll_layout.addWidget(self.weather)
+
+        self.scroll_content.setFixedHeight(
+            self.scroll_layout.sizeHint().height()
+        )
+        # ПРАВАЯ ЧАСТЬ: ГЛАВНОЕ ОКНО
+
+        self.right_frame = QFrame(parent=self.frame)
+
+        self.right_frame.setStyleSheet(
+            "background-color: #d08770;"
+        )
+
+        self.right_layout = QVBoxLayout()
+        self.right_frame.setLayout(self.right_layout)
+
+        self.layout.addWidget(self.right_frame)
+
+        # ТВОЯ КНОПКА
+
+        self.button = Button(
+            "Click me",
+            self.right_frame,
+            100,
+            50,
+            "green",
+            "black"
+        )
+
+        self.right_layout.addWidget(self.button)
+
+        self.button.clicked.connect(self.mouseClick)
+
+        self.current_weather = CurrentWeatherCard(
+            "Дніпро",
+            "11",
+            "Хмарно",
+            "Макс.: 11°, мін.: 0°",
+            "assets/images/images_packs/classic/03d.png",
+            self.right_frame
+        )
+
+        self.right_layout.addWidget(self.current_weather)
+
+    def mouseClick(self):
+
+        print("Button clicked")
+
     def mousePressEvent(self, event: QMouseEvent):
+
         if event.button() == Qt.MouseButton.RightButton:
             print("right mouse button")
+
         elif event.button() == Qt.MouseButton.LeftButton:
             print("more lefter mouse button")
-            
+
         return super().mousePressEvent(event)
-    
+
     def mouseReleaseEvent(self, event: QMouseEvent):
+
         if event.button() == Qt.MouseButton.RightButton:
             print("right mouse button2")
+
         elif event.button() == Qt.MouseButton.LeftButton:
             print("more lefter mouse button2")
-            
+
         return super().mouseReleaseEvent(event)
-    
+
     def mouseMoveEvent(self, event: QMouseEvent):
+
         print(event.pos())
+
         return super().mouseMoveEvent(event)
 
 
-main_window = MainWindow(800, 400, 0, 0, "grey", "mashina")
-
-
-        
+main_window = MainWindow(1200, 800, 0, 0, "grey", "Weather app")
