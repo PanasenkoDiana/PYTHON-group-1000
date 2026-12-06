@@ -8,8 +8,6 @@ from PyQt6.QtWidgets import (
 
 from PyQt6.QtGui import QMouseEvent
 from PyQt6.QtCore import Qt
-
-from modules.current_weather_card import CurrentWeatherCard
 from modules.weather_widget import WeatherWidget
 from .button import *
 
@@ -80,13 +78,12 @@ class MainWindow(QMainWindow):
 
         # СОЗДАНИЕ СТАТИЧЕСКИХ КАРТОЧЕК
 
-        for i in range(50):
-            self.weather = WeatherWidget("0°", "snow", "Dnipro", self, "min-0°, max-3°", "red", "20:29", "assets/images/arrow.png")
+        self.weather = WeatherWidget("0°", "snow", "Dnipro", self, "min-0°, max-3°", "red", "20:29", "assets/images/arrow.png")
 
-            self.scroll_layout.addWidget(self.weather)
+        self.scroll_layout.addWidget(self.weather)
 
         self.scroll_content.setFixedHeight(
-            self.scroll_layout.sizeHint().height()
+            self.height
         )
         # ПРАВАЯ ЧАСТЬ: ГЛАВНОЕ ОКНО
 
@@ -115,17 +112,6 @@ class MainWindow(QMainWindow):
         self.right_layout.addWidget(self.button)
 
         self.button.clicked.connect(self.mouseClick)
-
-        self.current_weather = CurrentWeatherCard(
-            "Дніпро",
-            "11",
-            "Хмарно",
-            "Макс.: 11°, мін.: 0°",
-            "assets/images/images_packs/classic/03d.png",
-            self.right_frame
-        )
-
-        self.right_layout.addWidget(self.current_weather)
 
     def mouseClick(self):
 

@@ -4,8 +4,6 @@ from PIL.ImageQt import ImageQt
 from PyQt6.QtGui import QPixmap, QImage
 from PyQt6.QtCore import Qt
 
-from modules.image import QtImage
-
 class WeatherWidget(QFrame):
     def __init__(self, temp, weather, city_name, parent, min_max, background_color, time, image):
         QFrame.__init__(self, parent)
@@ -69,9 +67,13 @@ class WeatherWidget(QFrame):
             background-color: transparent;
         """)
 
-        self.label_image = QtImage(self.image, 15, 15, self)
-        
-        
+        self.label_image = QLabel(parent=self)
+        image = Image.open(self.image)
+        qt_image = ImageQt(image)
+        pixmap = QPixmap(QImage(qt_image))
+        pixmap = pixmap.scaled(15, 15, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+        self.label_image.setPixmap(pixmap)
+
         # addStretch - метод який розтягує порожню область 
         self.top_layout.addWidget(self.label_image)
         self.top_layout.addWidget(self.city_label)
