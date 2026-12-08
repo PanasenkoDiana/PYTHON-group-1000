@@ -1,10 +1,46 @@
 {
-    "id": 1048,
-    "username": "user_name",
-    "isActive": true,
-    "profile": {
-        "name": "Diana",
-        "city": "Dnipro",
-        "colors": ["red", "green", "blue"]
-    }
+    "coord": {
+        "lon": 35.0462,
+        "lat": 48.4647
+    },
+    "weather": [
+        {
+            "id": 803,
+            "main": "Clouds",
+            "description": "broken clouds",
+            "icon": "04d"
+        }
+    ],
+    "base": "stations",
+    "main": {
+        "temp": 21.4,
+        "feels_like": 20.8,
+        "temp_min": 14.2,
+        "temp_max": 21.7,
+        "pressure": 1015,
+        "humidity": 65,
+        "sea_level": 1015,
+        "grnd_level": 995
+    },
+    "visibility": 10000,
+    "wind": {
+        "speed": 3.6,
+        "deg": 240,
+        "gust": 5.2
+    },
+    "clouds": {
+        "all": 75
+    },
+    "dt": 1765209600,
+    "sys": {
+        "type": 2,
+        "id": 2000000,
+        "country": "UA",
+        "sunrise": 1765160000,
+        "sunset": 1765190000
+    },
+    "timezone": 7200,
+    "id": 709930,
+    "name": "Dnipro",
+    "cod": 200
 }
