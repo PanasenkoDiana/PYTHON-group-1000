@@ -6,6 +6,8 @@ from PyQt6.QtWidgets import (
     QScrollArea
 )
 
+from .current_weather_widget import CurrentWeatherCard
+
 from PyQt6.QtGui import QMouseEvent
 from PyQt6.QtCore import Qt
 from modules.weather_widget import WeatherWidget
@@ -78,7 +80,7 @@ class MainWindow(QMainWindow):
 
         # СОЗДАНИЕ СТАТИЧЕСКИХ КАРТОЧЕК
 
-        self.weather = WeatherWidget("0°", "snow", "Dnipro", self, "min-0°, max-3°", "red", "20:29", "assets/images/arrow.png")
+        self.weather = WeatherWidget("0°", "snow", "Dnipro", self, "min-0°, max-3°", "red", "20:29")
 
         self.scroll_layout.addWidget(self.weather)
 
@@ -112,6 +114,15 @@ class MainWindow(QMainWindow):
         self.right_layout.addWidget(self.button)
 
         self.button.clicked.connect(self.mouseClick)
+        self.current_weather = CurrentWeatherCard(
+            "Dnipro",
+            "-12°",
+            "snow",
+            "min-0°, max-12°",
+            parent=self.right_frame
+        )
+
+        self.right_layout.addWidget(self.current_weather)
 
     def mouseClick(self):
 

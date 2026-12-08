@@ -1,11 +1,8 @@
 from PyQt6.QtWidgets import QFrame, QLabel, QHBoxLayout, QVBoxLayout
-from PIL import Image
-from PIL.ImageQt import ImageQt
-from PyQt6.QtGui import QPixmap, QImage
-from PyQt6.QtCore import Qt
+from .image import QtImage
 
 class WeatherWidget(QFrame):
-    def __init__(self, temp, weather, city_name, parent, min_max, background_color, time, image):
+    def __init__(self, temp, weather, city_name, parent, min_max, background_color, time):
         QFrame.__init__(self, parent)
         self.temp = temp
         self.weather = weather
@@ -13,7 +10,6 @@ class WeatherWidget(QFrame):
         self.min_max = min_max
         self.background_color = background_color
         self.time = time
-        self.image = image
         
         self.setStyleSheet(f"background-color:{self.background_color}")
         self.setFixedSize(350, 100)
@@ -67,12 +63,7 @@ class WeatherWidget(QFrame):
             background-color: transparent;
         """)
 
-        self.label_image = QLabel(parent=self)
-        image = Image.open(self.image)
-        qt_image = ImageQt(image)
-        pixmap = QPixmap(QImage(qt_image))
-        pixmap = pixmap.scaled(15, 15, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
-        self.label_image.setPixmap(pixmap)
+        self.label_image = QtImage("assets/images/arrow.png", 15, 15, parent=self)
 
         # addStretch - метод який розтягує порожню область 
         self.top_layout.addWidget(self.label_image)
@@ -83,6 +74,8 @@ class WeatherWidget(QFrame):
         self.bottom_layout.addWidget(self.weather_label)
         self.bottom_layout.addStretch()
         self.bottom_layout.addWidget(self.min_max_label)
+
+        #я крокодил крокожу и буду крокодить 
 
         self.main_layout.addLayout(self.top_layout)
         self.main_layout.addWidget(self.time_label)
