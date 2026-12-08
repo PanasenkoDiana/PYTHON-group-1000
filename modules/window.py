@@ -15,6 +15,9 @@ from .button import *
 
 from modules.app import app
 
+import json
+import os
+
 
 class MainWindow(QMainWindow):
     def __init__(self, width, height, x, y, background, title):
@@ -114,15 +117,56 @@ class MainWindow(QMainWindow):
         self.right_layout.addWidget(self.button)
 
         self.button.clicked.connect(self.mouseClick)
+        # self.current_weather = CurrentWeatherCard(
+        #     "Dnipro",
+        #     "-12°",
+        #     "snow",
+        #     "min-0°, max-12°",
+        #     parent=self.right_frame
+        # )
         self.current_weather = CurrentWeatherCard(
-            "Dnipro",
-            "-12°",
-            "snow",
-            "min-0°, max-12°",
-            parent=self.right_frame
+            city_name="Загрузка...",
+            temperature="--",
+            weather="Загрузка...",
+            min_max="Мин.: -- Макс.: --",
+            parent=self
         )
 
         self.right_layout.addWidget(self.current_weather)
+        self.get_weather_data()
+
+    def get_weather_data(self):
+        # Получаем путь к текущему файлу (__file__), 
+        # поднимаемся на два уровня вверх
+        # (папка текущего файла -> папка родителя -> корень проекта)
+        project_dir = os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__))
+        )
+
+        # Собираем полный путь к файлу test.json внутри папки проекта
+        file_path = os.path.join(
+            project_dir,
+            "test.json"
+        )
+    
+        # `open(...)` просит компьютер открыть файл по адресу `file_path`.
+        # `"r"` (от англ. read — читать) значит: 
+        # «мы будем только читать файл, ничего не меняя».
+        # `encoding="utf-8"` — это «алфавит» (кодировка), 
+        # чтобы правильно читались русские/украинские буквы и значки (например, `°`).
+        # `with ... as file:` — умная «коробка» для работы с файлом: 
+        # мы называем открытый файл `file`, а когда выйдем из этого блока, 
+        # Python сам закроет файл, чтобы не занять его зря.
+        with open(
+            file_path,
+            "r",
+            encoding="utf-8"
+        ) as file:
+            # Преобразуем JSON из файла в словарь/структуру Python (тот самый `data`)
+            data = json.load(file)
+
+        # Передаём загруженные данные в виджет/объект текущей погоды для отрисовки на экране
+        self.current_weather.display_weather_data(data)
 
     def mouseClick(self):
 
