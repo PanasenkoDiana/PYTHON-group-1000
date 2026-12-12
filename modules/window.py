@@ -10,7 +10,8 @@ from .current_weather_widget import CurrentWeatherCard
 
 from PyQt6.QtGui import QMouseEvent
 from PyQt6.QtCore import Qt
-from modules.weather_widget import WeatherWidget
+from .weather_widget import WeatherWidget
+from .today_clock_widget import TodayClockCard
 from .button import *
 
 from modules.app import app
@@ -98,25 +99,25 @@ class MainWindow(QMainWindow):
             "background-color: #d08770;"
         )
 
-        self.right_layout = QVBoxLayout()
+        self.right_layout = QHBoxLayout()
         self.right_frame.setLayout(self.right_layout)
 
         self.layout.addWidget(self.right_frame)
 
         # ТВОЯ КНОПКА
 
-        self.button = Button(
-            "Click me",
-            self.right_frame,
-            100,
-            50,
-            "green",
-            "black"
-        )
+        # self.button = Button(
+        #     "Click me",
+        #     self.right_frame,
+        #     100,
+        #     50,
+        #     "green",
+        #     "black"
+        # )
 
-        self.right_layout.addWidget(self.button)
+        # self.right_layout.addWidget(self.button)
 
-        self.button.clicked.connect(self.mouseClick)
+        # self.button.clicked.connect(self.mouseClick)
         # self.current_weather = CurrentWeatherCard(
         #     "Dnipro",
         #     "-12°",
@@ -134,6 +135,8 @@ class MainWindow(QMainWindow):
 
         self.right_layout.addWidget(self.current_weather)
         self.get_weather_data()
+        self.today_clock = TodayClockCard(parent = self)
+        self.right_layout.addWidget(self.today_clock)
 
     def get_weather_data(self):
         # Получаем путь к текущему файлу (__file__), 

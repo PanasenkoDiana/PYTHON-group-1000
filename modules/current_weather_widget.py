@@ -30,8 +30,9 @@ class CurrentWeatherCard(QFrame):
             self
         )
         self.header_label = QLabel("Поточна позиція")
+        self.header_label.setFixedHeight(20)
         self.header_label.setStyleSheet("""
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
             background-color: transparent;
             color: white;
