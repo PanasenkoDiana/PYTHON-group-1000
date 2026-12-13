@@ -10,7 +10,8 @@ from .current_weather_widget import CurrentWeatherCard
 
 from PyQt6.QtGui import QMouseEvent
 from PyQt6.QtCore import Qt
-from modules.weather_widget import WeatherWidget
+from .weather_widget import WeatherWidget
+from .today_clock_widget import ClockCard
 from .button import *
 
 from modules.app import app
@@ -123,6 +124,9 @@ class MainWindow(QMainWindow):
         )
 
         self.right_layout.addWidget(self.current_weather)
+        
+        self.clockCard = ClockCard(parent=self)
+        self.right_layout.addWidget(self.clockCard)
 
     def mouseClick(self):
 
