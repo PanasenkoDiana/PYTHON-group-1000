@@ -96,25 +96,26 @@ class MainWindow(QMainWindow):
             "background-color: #d08770;"
         )
 
-        self.right_layout = QVBoxLayout()
+        self.right_layout = QHBoxLayout()
         self.right_frame.setLayout(self.right_layout)
 
         self.layout.addWidget(self.right_frame)
 
         # ТВОЯ КНОПКА
 
-        self.button = Button(
-            "Click me",
-            self.right_frame,
-            100,
-            50,
-            "green",
-            "black"
-        )
+        # self.button = Button(
+        #     "Click me",
+        #     self.right_frame,
+        #     100,
+        #     50,
+        #     "green",
+        #     "black"
+        # )
 
-        self.right_layout.addWidget(self.button)
+        # self.right_layout.addWidget(self.button)
 
-        self.button.clicked.connect(self.mouseClick)
+        # self.button.clicked.connect(self.mouseClick)
+        
         self.current_weather = CurrentWeatherCard(
             "Dnipro",
             "-12°",

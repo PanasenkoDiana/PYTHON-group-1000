@@ -113,5 +113,88 @@ class ClockCard(QFrame):
         self.main_layout.setSpacing(10)
         self.setLayout(self.main_layout)
         
+        self.today_label = QLabel("Сьогодні")
+        self.today_label.setFixedHeight(20)
+        self.today_label.setStyleSheet("""
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            background-color:  transparent;
+        """)
+        self.lineFrame = QFrame()
+        self.lineFrame.setFrameShape(QFrame.Shape.HLine)
+
+        self.lineFrame.setStyleSheet("""
+            background-color: rgba( 255 , 255, 255, 100);
+            max-height: 1px;
+        """)
+        
+        self.main_layout.addWidget(self.today_label)
+        self.main_layout.addWidget(self.lineFrame)
+
+        
+
+        self.date_layout = QHBoxLayout()
+
+        self.weekday_label = QLabel()
+        self.date_label = QLabel()
+
+        self.weekday_label.setStyleSheet("""
+            color: white;
+            font-size: 20px;
+            background-color:  transparent;
+        """)
+        self.date_label.setStyleSheet("""
+            color: white;
+            font-size: 20px;
+            background-color:  transparent;
+        """)
+
+        self.date_layout.addWidget(self.weekday_label)
+        self.date_layout.addStretch()
+        self.date_layout.addWidget(self.date_label)
+
+        self.main_layout.addLayout(self.date_layout)
+        self.main_layout.addStretch()
+
         self.clock = Clock(self)
-        self.main_layout.addWidget(self.clock)
+        self.main_layout.addWidget(self.clock, alignment=Qt.AlignmentFlag.AlignCenter) 
+
+        self.data_timer = QTimer(self)
+        self.data_timer.timeout.connect(self.dataReset)
+        self.data_timer.start(60000)
+        self.dataReset()
+        
+    def dataReset(self):
+        current_data = QDateTime.currentDateTime()
+
+        data_list = [
+            "Понеділок", # 0
+            "Вівторок", # 1
+            "Середа", # 2
+            "Четвер", 
+            "П'ятниця", 
+            "Субота", 
+            "Неділя"
+        ]
+
+        # Порядок нумерації Qt від 1 (Понеділок) до 7 (Неділя)
+        # Оскільки у списку індекси йдуть від 0 до 6, то ми мінусуємо 1
+        # date - метод який отримує повну дату
+        # dayOfWeek - метод який отримує з повної дати саме день тижня
+        day_of_week = data_list[current_data.date().dayOfWeek() - 1]
+
+        # current_data -> {
+        #   weekday: 1,
+        #   date: 15,
+        #   month: "december" (12)
+        #   year: 2026
+        # }        
+
+        data = current_data.toString("dd.MM.yyyy")
+        
+        self.weekday_label.setText(day_of_week)
+        self.date_label.setText(data)
+
+
+        

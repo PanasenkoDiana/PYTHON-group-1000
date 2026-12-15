@@ -26,7 +26,9 @@ class CurrentWeatherCard(QFrame):
         self.arrow_label = QtImage("assets/images/arrow.png", 15, 15, self )
         # назва об'єкту = клас за яким створюється об'єкт
         # назва об'єкту це теж саме що і назва змінної
-        self.text = QLabel("поточна позиція")
+        self.text = QLabel("Поточна позиція")
+        # setFixedHeight - метод для встановлення лише висоти
+        self.text.setFixedHeight(20)
         self.text.setStyleSheet("""
             color: white;
             font-size: 14px;
@@ -37,7 +39,6 @@ class CurrentWeatherCard(QFrame):
         self.top_layout.addWidget(self.text)
         self.top_layout.addStretch()
         self.main_layout.addLayout(self.top_layout)
-        
         
         self.line_frame = QFrame()
         # setFrameShape - метод який задає форму для фрейму
