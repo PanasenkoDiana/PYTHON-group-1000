@@ -3,8 +3,11 @@ from PyQt6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QVBoxLayout,
-    QScrollArea
+    QScrollArea,
+    QGridLayout
 )
+
+from .weather_forecast_widget import WeatherForecastCard
 
 from .current_weather_widget import CurrentWeatherCard
 
@@ -96,26 +99,10 @@ class MainWindow(QMainWindow):
             "background-color: #d08770;"
         )
 
-        self.right_layout = QHBoxLayout()
+        self.right_layout = QGridLayout()
         self.right_frame.setLayout(self.right_layout)
 
         self.layout.addWidget(self.right_frame)
-
-        # ТВОЯ КНОПКА
-
-        # self.button = Button(
-        #     "Click me",
-        #     self.right_frame,
-        #     100,
-        #     50,
-        #     "green",
-        #     "black"
-        # )
-
-        # self.right_layout.addWidget(self.button)
-
-        # self.button.clicked.connect(self.mouseClick)
-        
         self.current_weather = CurrentWeatherCard(
             "Dnipro",
             "-12°",
@@ -124,10 +111,19 @@ class MainWindow(QMainWindow):
             parent=self.right_frame
         )
 
-        self.right_layout.addWidget(self.current_weather)
-        
+        self.right_layout.addWidget(self.current_weather, 0,0)
+
         self.clockCard = ClockCard(parent=self)
-        self.right_layout.addWidget(self.clockCard)
+        self.right_layout.addWidget(self.clockCard, 0, 1)
+
+        self.forecast = WeatherForecastCard(parent = self)
+        
+        # Положення за допомогою сітки
+        self.right_layout.addWidget(self.forecast, 
+                                    1, # рядок
+                                    0, # колонка
+                                    1, # висоту яку буде займати елемент
+                                    2) # ширина яку буде займати елемент
 
     def mouseClick(self):
 
