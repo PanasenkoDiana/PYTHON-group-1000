@@ -3,8 +3,11 @@ from PyQt6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QVBoxLayout,
-    QScrollArea
+    QScrollArea,
+    QGridLayout
 )
+
+from .weather_forecast_widget import WeatherForecastWidget
 
 from .current_weather_widget import CurrentWeatherCard
 
@@ -44,8 +47,6 @@ class MainWindow(QMainWindow):
 
         self.frame.setLayout(self.layout)
 
-        # ЛЕВАЯ ЧАСТЬ: SCROLL AREA
-
         self.scroll_area = QScrollArea(parent=self.frame)
         self.scroll_area.setFixedWidth(370)
         self.scroll_area.setWidgetResizable(False)
@@ -79,8 +80,6 @@ class MainWindow(QMainWindow):
 
         self.layout.addWidget(self.scroll_area)
 
-        # СОЗДАНИЕ СТАТИЧЕСКИХ КАРТОЧЕК
-
         self.weather = WeatherWidget("0°", "snow", "Dnipro", self, "min-0°, max-3°", "red", "20:29")
 
         self.scroll_layout.addWidget(self.weather)
@@ -88,7 +87,6 @@ class MainWindow(QMainWindow):
         self.scroll_content.setFixedHeight(
             self.height
         )
-        # ПРАВАЯ ЧАСТЬ: ГЛАВНОЕ ОКНО
 
         self.right_frame = QFrame(parent=self.frame)
 
@@ -96,12 +94,12 @@ class MainWindow(QMainWindow):
             "background-color: #d08770;"
         )
 
-        self.right_layout = QHBoxLayout()
+        self.right_layout = QGridLayout()
+        self.right_layout.setSpacing(15)
+        self.right_layout.setContentsMargins(15, 15, 15, 15)
         self.right_frame.setLayout(self.right_layout)
 
         self.layout.addWidget(self.right_frame)
-
-        # ТВОЯ КНОПКА
 
         # self.button = Button(
         #     "Click me",
@@ -124,10 +122,20 @@ class MainWindow(QMainWindow):
             parent=self.right_frame
         )
 
-        self.right_layout.addWidget(self.current_weather)
-        
-        self.clockCard = ClockCard(parent=self)
-        self.right_layout.addWidget(self.clockCard)
+        self.clockCard = ClockCard(parent=self.right_frame)
+
+        self.weatherForecastCard = WeatherForecastWidget()
+
+        self.right_layout.addWidget(self.current_weather, 0, 0)
+        self.right_layout.addWidget(self.clockCard, 0, 1)
+
+        self.right_layout.addWidget(
+            self.weatherForecastCard,
+            1,  # строка (с нуля)
+            0,  # столбец (с нуля)
+            1,  # высота: занимает 1 строку
+            2,  # ширина: растянуть на 2 столбца (0 и 1)
+        )
 
     def mouseClick(self):
 
