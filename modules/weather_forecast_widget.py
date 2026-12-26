@@ -4,7 +4,8 @@ from PyQt6.QtWidgets import (
     QLabel,
     QHBoxLayout,
     QVBoxLayout,
-    QScrollArea
+    QScrollArea,
+    QPushButton
 )
 from PyQt6.QtCore import Qt
 
@@ -22,6 +23,27 @@ class WeatherForecastWidget(QFrame):
             border-radius: 10px;
             color: white;
         """)
+
+        self.left_button = QPushButton("‹")
+        self.left_button.setFixedSize(25, 40)
+        self.left_button.setStyleSheet("""
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+        """)
+
+        self.right_button = QPushButton("›")
+        self.right_button.setFixedSize(25, 40)
+        self.right_button.setStyleSheet("""
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 24px;
+        """)
+
+        self.left_button.clicked.connect(self.scroll_left)
+        self.right_button.clicked.connect(self.scroll_right)
 
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(15, 12, 15, 12)
@@ -149,4 +171,21 @@ class WeatherForecastWidget(QFrame):
         # Подключаем контейнер карточек к прокрутке
         self.forecast_scroll.setWidget(self.forecast_content)
 
-        main_layout.addWidget(self.forecast_scroll)
+        # Контейнер для стрелок и области прокрутки
+        self.scroll_layout = QHBoxLayout()
+        self.scroll_layout.setContentsMargins(0, 0, 0, 0)
+        self.scroll_layout.setSpacing(5)
+
+        self.scroll_layout.addWidget(self.left_button)
+        self.scroll_layout.addWidget(self.forecast_scroll)
+        self.scroll_layout.addWidget(self.right_button)
+        main_layout.addLayout(self.scroll_layout)
+
+    def scroll_left(self):
+        scroll_bar = self.forecast_scroll.horizontalScrollBar()
+        scroll_bar.setValue(scroll_bar.value() - 150)
+
+
+    def scroll_right(self):
+        scroll_bar = self.forecast_scroll.horizontalScrollBar()
+        scroll_bar.setValue(scroll_bar.value() + 150)

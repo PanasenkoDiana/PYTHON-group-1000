@@ -7,6 +7,8 @@ from PyQt6.QtWidgets import (
     QGridLayout
 )
 
+from .weather_chart_widget import WeatherChartWidget
+
 from .weather_forecast_widget import WeatherForecastWidget
 
 from .current_weather_widget import CurrentWeatherCard
@@ -17,7 +19,7 @@ from .weather_widget import WeatherWidget
 from .today_clock_widget import ClockCard
 from .button import *
 
-from modules.app import app
+from .app import app
 
 
 class MainWindow(QMainWindow):
@@ -134,8 +136,17 @@ class MainWindow(QMainWindow):
             1,  # строка (с нуля)
             0,  # столбец (с нуля)
             1,  # высота: занимает 1 строку
-            2,  # ширина: растянуть на 2 столбца (0 и 1)
+            2  # ширина: растянуть на 2 столбца (0 и 1)
         )
+        self.weatherChartCart = WeatherChartWidget()
+        self.right_layout.addWidget(
+            self.weatherChartCart,
+            2,
+            0,
+            1,
+            2
+        )
+
 
     def mouseClick(self):
 
